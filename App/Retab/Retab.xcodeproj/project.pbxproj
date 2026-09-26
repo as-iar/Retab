@@ -1,0 +1,603 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CEC530353066DBB100B1D0EA /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC530343066DBB100B1D0EA /* AppDelegate.swift */; };
+		CEC530413066DBB100B1D0EA /* KeyInterceptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC530403066DBB100B1D0EA /* KeyInterceptor.swift */; };
+		CEC530463066DBB100B1D0EA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CEC530453066DBB100B1D0EA /* Assets.xcassets */; };
+		CEC5304D3066DBB200B1D0EA /* Retab Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CEC5304C3066DBB200B1D0EA /* Retab Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CEC530523066DBB200B1D0EA /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC530513066DBB200B1D0EA /* SafariWebExtensionHandler.swift */; };
+		CEC530623066DBB200B1D0EA /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = CEC5305E3066DBB200B1D0EA /* background.js */; };
+		CEC530633066DBB200B1D0EA /* icons in Resources */ = {isa = PBXBuildFile; fileRef = CEC5305F3066DBB200B1D0EA /* icons */; };
+		CEC5306B3066DBB200B1D0EA /* options in Resources */ = {isa = PBXBuildFile; fileRef = CEC5306A3066DBB200B1D0EA /* options */; };
+		CEC530643066DBB200B1D0EA /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = CEC530603066DBB200B1D0EA /* manifest.json */; };
+		CEC530653066DBB200B1D0EA /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = CEC530613066DBB200B1D0EA /* content.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CEC5304E3066DBB200B1D0EA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CEC530293066DBB100B1D0EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CEC5304B3066DBB200B1D0EA;
+			remoteInfo = "Retab Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CEC530593066DBB200B1D0EA /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CEC5304D3066DBB200B1D0EA /* Retab Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		CEC530313066DBB100B1D0EA /* Retab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Retab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CEC530343066DBB100B1D0EA /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		CEC530383066DBB100B1D0EA /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		CEC5303A3066DBB100B1D0EA /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		CEC5303C3066DBB100B1D0EA /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		CEC5303E3066DBB100B1D0EA /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		CEC530403066DBB100B1D0EA /* KeyInterceptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyInterceptor.swift; sourceTree = "<group>"; };
+		CEC530433066DBB100B1D0EA /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		CEC530453066DBB100B1D0EA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CEC530473066DBB100B1D0EA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CEC5304C3066DBB200B1D0EA /* Retab Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Retab Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CEC530513066DBB200B1D0EA /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		CEC530533066DBB200B1D0EA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CEC5305E3066DBB200B1D0EA /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../Extension/background.js; sourceTree = "<group>"; };
+		CEC5305F3066DBB200B1D0EA /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../Extension/icons; sourceTree = "<group>"; };
+		CEC5306A3066DBB200B1D0EA /* options */ = {isa = PBXFileReference; lastKnownFileType = folder; name = options; path = ../../../Extension/options; sourceTree = "<group>"; };
+		CEC530603066DBB200B1D0EA /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../Extension/manifest.json; sourceTree = "<group>"; };
+		CEC530613066DBB200B1D0EA /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = content.js; path = ../../../Extension/content.js; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CEC5302E3066DBB100B1D0EA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEC530493066DBB200B1D0EA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CEC530283066DBB100B1D0EA = {
+			isa = PBXGroup;
+			children = (
+				CEC530333066DBB100B1D0EA /* Retab */,
+				CEC530503066DBB200B1D0EA /* Retab Extension */,
+				CEC530323066DBB100B1D0EA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CEC530323066DBB100B1D0EA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CEC530313066DBB100B1D0EA /* Retab.app */,
+				CEC5304C3066DBB200B1D0EA /* Retab Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CEC530333066DBB100B1D0EA /* Retab */ = {
+			isa = PBXGroup;
+			children = (
+				CEC530343066DBB100B1D0EA /* AppDelegate.swift */,
+				CEC530403066DBB100B1D0EA /* KeyInterceptor.swift */,
+				CEC530423066DBB100B1D0EA /* Main.storyboard */,
+				CEC530453066DBB100B1D0EA /* Assets.xcassets */,
+				CEC530473066DBB100B1D0EA /* Info.plist */,
+				CEC530363066DBB100B1D0EA /* Resources */,
+			);
+			path = Retab;
+			sourceTree = "<group>";
+		};
+		CEC530363066DBB100B1D0EA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				CEC530373066DBB100B1D0EA /* Main.html */,
+				CEC5303A3066DBB100B1D0EA /* Icon.png */,
+				CEC5303C3066DBB100B1D0EA /* Style.css */,
+				CEC5303E3066DBB100B1D0EA /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		CEC530503066DBB200B1D0EA /* Retab Extension */ = {
+			isa = PBXGroup;
+			children = (
+				CEC5305D3066DBB200B1D0EA /* Resources */,
+				CEC530513066DBB200B1D0EA /* SafariWebExtensionHandler.swift */,
+				CEC530533066DBB200B1D0EA /* Info.plist */,
+			);
+			path = "Retab Extension";
+			sourceTree = "<group>";
+		};
+		CEC5305D3066DBB200B1D0EA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				CEC5305E3066DBB200B1D0EA /* background.js */,
+				CEC5305F3066DBB200B1D0EA /* icons */,
+				CEC5306A3066DBB200B1D0EA /* options */,
+				CEC530603066DBB200B1D0EA /* manifest.json */,
+				CEC530613066DBB200B1D0EA /* content.js */,
+			);
+			name = Resources;
+			path = "Retab Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CEC530303066DBB100B1D0EA /* Retab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CEC5305A3066DBB200B1D0EA /* Build configuration list for PBXNativeTarget "Retab" */;
+			buildPhases = (
+				CEC5302D3066DBB100B1D0EA /* Sources */,
+				CEC5302E3066DBB100B1D0EA /* Frameworks */,
+				CEC5302F3066DBB100B1D0EA /* Resources */,
+				CEC530593066DBB200B1D0EA /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CEC5304F3066DBB200B1D0EA /* PBXTargetDependency */,
+			);
+			name = Retab;
+			packageProductDependencies = (
+			);
+			productName = Retab;
+			productReference = CEC530313066DBB100B1D0EA /* Retab.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CEC5304B3066DBB200B1D0EA /* Retab Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CEC530563066DBB200B1D0EA /* Build configuration list for PBXNativeTarget "Retab Extension" */;
+			buildPhases = (
+				CEC530483066DBB200B1D0EA /* Sources */,
+				CEC530493066DBB200B1D0EA /* Frameworks */,
+				CEC5304A3066DBB200B1D0EA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Retab Extension";
+			packageProductDependencies = (
+			);
+			productName = "Retab Extension";
+			productReference = CEC5304C3066DBB200B1D0EA /* Retab Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CEC530293066DBB100B1D0EA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					CEC530303066DBB100B1D0EA = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					CEC5304B3066DBB200B1D0EA = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = CEC5302C3066DBB100B1D0EA /* Build configuration list for PBXProject "Retab" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CEC530283066DBB100B1D0EA;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CEC530323066DBB100B1D0EA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CEC530303066DBB100B1D0EA /* Retab */,
+				CEC5304B3066DBB200B1D0EA /* Retab Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CEC5302F3066DBB100B1D0EA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CEC530463066DBB100B1D0EA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEC5304A3066DBB200B1D0EA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CEC530653066DBB200B1D0EA /* content.js in Resources */,
+				CEC530623066DBB200B1D0EA /* background.js in Resources */,
+				CEC530643066DBB200B1D0EA /* manifest.json in Resources */,
+				CEC530633066DBB200B1D0EA /* icons in Resources */,
+				CEC5306B3066DBB200B1D0EA /* options in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CEC5302D3066DBB100B1D0EA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CEC530413066DBB100B1D0EA /* KeyInterceptor.swift in Sources */,
+				CEC530353066DBB100B1D0EA /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEC530483066DBB200B1D0EA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CEC530523066DBB200B1D0EA /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CEC5304F3066DBB200B1D0EA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CEC5304B3066DBB200B1D0EA /* Retab Extension */;
+			targetProxy = CEC5304E3066DBB200B1D0EA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		CEC530373066DBB100B1D0EA /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				CEC530383066DBB100B1D0EA /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		CEC530423066DBB100B1D0EA /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				CEC530433066DBB100B1D0EA /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		CEC530543066DBB200B1D0EA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		CEC530553066DBB200B1D0EA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		CEC530573066DBB200B1D0EA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Retab Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Retab Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aswin.Retab.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CEC530583066DBB200B1D0EA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Retab Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Retab Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aswin.Retab.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CEC5305B3066DBB200B1D0EA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Retab/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Retab;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aswin.Retab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CEC5305C3066DBB200B1D0EA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Retab/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Retab;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aswin.Retab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CEC5302C3066DBB100B1D0EA /* Build configuration list for PBXProject "Retab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CEC530543066DBB200B1D0EA /* Debug */,
+				CEC530553066DBB200B1D0EA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CEC530563066DBB200B1D0EA /* Build configuration list for PBXNativeTarget "Retab Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CEC530573066DBB200B1D0EA /* Debug */,
+				CEC530583066DBB200B1D0EA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CEC5305A3066DBB200B1D0EA /* Build configuration list for PBXNativeTarget "Retab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CEC5305B3066DBB200B1D0EA /* Debug */,
+				CEC5305C3066DBB200B1D0EA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CEC530293066DBB100B1D0EA /* Project object */;
+}

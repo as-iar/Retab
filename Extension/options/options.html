@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retab Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icons/icon-96.png" alt="" width="40" height="40">
+      <div>
+        <h1>Retab</h1>
+        <p>Hold <kbd>⌃</kbd> and press <kbd>⇥</kbd> to cycle tabs in the order you last used them. Release <kbd>⌃</kbd> to switch.</p>
+      </div>
+    </header>
+
+    <section>
+      <label class="row">
+        <span>
+          <strong>Enable Control-Tab switcher</strong>
+          <small>When off, Control-Tab does Safari's usual next-tab switch.</small>
+        </span>
+        <input type="checkbox" id="enabled" role="switch">
+      </label>
+    </section>
+
+    <section>
+      <div class="row">
+        <span>
+          <strong>Highlight colour</strong>
+          <small>Colour of the selected tab in the switcher.</small>
+        </span>
+      </div>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Highlight colour"></div>
+    </section>
+
+    <section>
+      <label class="row" for="showDelay">
+        <span>
+          <strong>Switcher appears after</strong>
+          <small>A quicker tap flips straight to the previous tab without showing the switcher.</small>
+        </span>
+        <output id="showDelayValue"></output>
+      </label>
+      <input type="range" id="showDelay" min="0" max="400" step="10">
+    </section>
+
+    <footer>Changes save automatically.</footer>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+App/build/
+App/build.log
+.DS_Store
+xcuserdata/
+*.xcuserstate
