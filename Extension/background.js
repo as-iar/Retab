@@ -17,7 +17,7 @@ let settings = { ...DEFAULTS };
 async function loadSettings() {
   const stored = await browser.storage.local.get(Object.keys(DEFAULTS)).catch(() => ({}));
   settings = { ...DEFAULTS, ...stored };
-  nativeLog("set-enabled", { enabled: settings.enabled });
+  sendEnabled();
 }
 
 browser.storage.onChanged.addListener((changes, area) => {
@@ -25,7 +25,7 @@ browser.storage.onChanged.addListener((changes, area) => {
   for (const key of Object.keys(DEFAULTS)) {
     if (changes[key]) settings[key] = changes[key].newValue ?? DEFAULTS[key];
   }
-  if (changes.enabled) nativeLog("set-enabled", { enabled: settings.enabled });
+  if (changes.enabled) sendEnabled();
 });
 
 const mru = new Map();       // windowId -> [tabId, ...] most recent first
@@ -35,16 +35,19 @@ const iconCache = new Map(); // icon URL -> Promise<data URL | null>
 let session = null;
 let queue = Promise.resolve();
 
-// Reports to the native handler: shows up in the unified log, and "got"
-// doubles as the acknowledgement the app waits for before trusting us.
-function nativeLog(event, extra = {}) {
-  browser.runtime.sendNativeMessage(APP_ID, { event, id: POLLER_ID, ...extra }).catch(() => {});
+// Reports to the native handler, which writes it to the unified log. Only the
+// event name is sent, never tab details or error text, which can carry URLs.
+// "got" doubles as the acknowledgement the app waits for before trusting us.
+function nativeLog(event) {
+  browser.runtime.sendNativeMessage(APP_ID, { event, id: POLLER_ID }).catch(() => {});
 }
 
-const serial = (fn) => (...args) => (queue = queue.then(() => fn(...args)).catch((e) => {
-  console.error("[retab]", e);
-  nativeLog("error", { error: String(e && e.stack || e) });
-}));
+// Tells the app whether to intercept Control-Tab (a command, not a log line).
+function sendEnabled() {
+  browser.runtime.sendNativeMessage(APP_ID, { event: "set-enabled", enabled: settings.enabled }).catch(() => {});
+}
+
+const serial = (fn) => (...args) => (queue = queue.then(() => fn(...args)).catch(() => nativeLog("error")));
 
 // ---------------------------------------------------------------- MRU order
 
@@ -125,7 +128,6 @@ async function capture(windowId, tabId) {
     // Capturing a playing video stalls the whole screen for ~half a second;
     // the tab is captured instead once it goes quiet (see tabs.onUpdated).
     if (active.audible) return;
-    const began = Date.now();
     const raw = await browser.tabs.captureVisibleTab(windowId, { format: "jpeg", quality: 70 });
     if (session) {
       // Taken before the overlay went up is still a clean shot; after, it may show it.
@@ -133,7 +135,7 @@ async function capture(windowId, tabId) {
       return;
     }
     await storeShot(tabId, raw);
-    nativeLog("trace", { step: "captured", ms: Date.now() - began });
+    nativeLog("captured");
   } catch (e) {
     // Restricted pages (start page, settings) cannot be captured.
   }
@@ -239,7 +241,7 @@ const start = serial(async (dir) => {
   if (!win || !win.focused) return;
   nativeLog("got");
   const ctx = await focusedWindowTabs();
-  if (!ctx || ctx.tabs.length < 2) return nativeLog("trace", { step: "start-skipped", tabs: ctx ? ctx.tabs.length : 0 });
+  if (!ctx || ctx.tabs.length < 2) return nativeLog("start-skipped");
   const n = ctx.tabs.length;
   session = {
     windowId: ctx.windowId,
@@ -250,7 +252,6 @@ const start = serial(async (dir) => {
     timer: null,
   };
   const s = session;
-  const began = Date.now();
   cancelCaptures();
   // No fresh screenshot here: capturing is slow and competes with showing the
   // overlay. The shot taken when the tab was activated or loaded is used.
@@ -262,7 +263,7 @@ const start = serial(async (dir) => {
     // The session may have ended, or moved on, while the overlay was on its way.
     if (session !== s) { if (s.shown) send(s.hostTab, { type: "retab:hide" }); return; }
     if (s.shown && s.index !== shownIndex) send(s.hostTab, { type: "retab:select", index: s.index });
-    nativeLog("trace", { step: "overlay", shown: s.shown, tabs: s.tabs.length, ms: Date.now() - began });
+    nativeLog(s.shown ? "overlay" : "overlay-failed");
   }, settings.showDelay);
 });
 
@@ -288,8 +289,8 @@ async function end(commit, index) {
   if (!commit) return;
   const target = s.tabs[index ?? s.index];
   if (target && target.id !== s.hostTab) {
-    const ok = await browser.tabs.update(target.id, { active: true }).then(() => true, (e) => String(e));
-    nativeLog("trace", { step: "switched", index: index ?? s.index, ok });
+    const ok = await browser.tabs.update(target.id, { active: true }).then(() => true, () => false);
+    nativeLog(ok ? "switched" : "switch-failed");
   }
 }
 
@@ -325,13 +326,26 @@ function handleReply(res) {
   if (typeof res.seq === "number" && (cursor === null || res.seq > cursor)) cursor = res.seq;
 }
 
+// A healthy poll returns within a few seconds (the handler times idle slots
+// out). One that hangs, e.g. Safari never settling it after replacing the
+// native process, is abandoned so the page can't go deaf; a late reply is
+// harmless since commands are deduplicated by seq.
+const POLL_STALL_MS = 20000;
+
 async function pollNative(slot) {
   for (;;) {
+    let stall;
     try {
-      handleReply(await browser.runtime.sendNativeMessage(APP_ID, { event: "poll", id: POLLER_ID, slot, after: cursor }));
-    } catch (e) {
-      nativeLog("poll-error", { slot, error: String(e) });
+      const reply = browser.runtime.sendNativeMessage(APP_ID, { event: "poll", id: POLLER_ID, slot, after: cursor });
+      reply.then(handleReply, () => {});
+      await Promise.race([reply, new Promise((_, reject) => {
+        stall = setTimeout(() => reject(new Error("poll stalled")), POLL_STALL_MS);
+      })]);
+    } catch {
+      nativeLog("poll-error");
       await sleep(1000);
+    } finally {
+      clearTimeout(stall);
     }
   }
 }
@@ -389,6 +403,9 @@ browser.runtime.onMessage.addListener((msg, sender) => {
   else if (msg.type === "retab:escape") cancel();
 });
 
-init()
-  .catch((e) => nativeLog("init-error", { error: String(e && e.stack || e) }))
-  .finally(() => { pollNative(0); pollNative(1); });
+// Poll right away: key commands must reach this page even if init stalls.
+// Until init finishes, the MRU order is rebuilt from the tabs on first use.
+nativeLog("boot");
+pollNative(0);
+pollNative(1);
+init().catch(() => nativeLog("init-error"));

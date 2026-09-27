@@ -1,20 +1,23 @@
 #!/bin/bash
 # Build Retab (menu bar app + Safari web extension) and install to /Applications.
-# Signed with a local self-signed certificate so macOS keeps the Accessibility
-# grant across rebuilds. Safari still treats it as unsigned: Developer >
-# "Allow unsigned extensions" must be re-ticked after each Safari launch.
-SIGN_IDENTITY="Dynamic Notch Local Dev"
+# Signed with the Apple Development certificate from the Personal Team, so
+# Safari loads it as a signed extension (no "Allow unsigned extensions") in
+# every profile, and macOS keeps the Accessibility grant across rebuilds.
+TEAM_ID="2H3B8LAJVX"
 set -euo pipefail
 cd "$(dirname "$0")/App/Retab"
 
 xcodebuild -project Retab.xcodeproj -scheme Retab -configuration Release \
-  -derivedDataPath ../build CODE_SIGN_IDENTITY="$SIGN_IDENTITY" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+  -derivedDataPath ../build -allowProvisioningUpdates \
+  CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Development" DEVELOPMENT_TEAM="$TEAM_ID" \
   build > ../build.log 2>&1 || { grep -E "error" ../build.log; echo "BUILD FAILED (see App/build.log)"; exit 1; }
 
 pkill -x Retab || true
-rm -rf /Applications/Retab.app
 BUILT=../build/Build/Products/Release/Retab.app
-cp -R "$BUILT" /Applications/
+# Update the installed app in place: if it vanishes even briefly, Safari marks
+# the extension removed in some profiles and silently stops loading it there.
+mkdir -p /Applications/Retab.app
+rsync -a --delete "$BUILT/" /Applications/Retab.app/
 # Remove the build copy so Safari doesn't list the extension twice.
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$BUILT"
 rm -rf "$BUILT"

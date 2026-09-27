@@ -159,7 +159,8 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
         case "set-enabled":
             post((body["enabled"] as? Bool ?? true) ? "enabled" : "disabled")
         default:
-            os_log(.default, log: log, "Retab extension: %{public}@", String(describing: body))
+            // Event name only: the log is readable by anything on the Mac.
+            os_log(.default, log: log, "Retab extension: %{public}@", event)
         }
         reply(context, ["ok": true])
     }
