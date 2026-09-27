@@ -1,0 +1,47 @@
+# Retab
+
+Arc-style most-recently-used tab switching for Safari. Hold Control and press
+Tab to cycle through the tabs of the current window in the order you last used
+them, with a thumbnail overlay.
+
+It has two parts:
+
+- **Retab.app** (`App/Retab`): a menu bar app that intercepts Control-Tab and
+  passes it to the extension. It needs Accessibility access.
+- **Retab Extension** (`Extension`): the Safari web extension that tracks tab
+  order, takes thumbnails and draws the overlay. Its settings (on/off, accent
+  colour, overlay delay) are in Safari > Settings > Extensions > Retab.
+
+## Install on a new Mac
+
+1. **Install Xcode** from the App Store, open it once to finish installing its
+   components, then point the command-line tools at it:
+   ```
+   sudo xcode-select -s /Applications/Xcode.app
+   ```
+2. **Sign in with your Apple ID** in Xcode > Settings > Accounts. A free
+   Personal Team is enough; the Apple Development certificate is created on the
+   first build.
+3. **Clone and build:**
+   ```
+   git clone https://github.com/as-iar/Retab.git
+   cd Retab
+   ./build.sh
+   ```
+   This builds the app, installs it to `/Applications/Retab.app` and launches it.
+4. **Enable the extension** in Safari > Settings > Extensions by ticking Retab,
+   in every Safari profile you use.
+5. **Grant Accessibility access** when Retab asks, in System Settings > Privacy &
+   Security > Accessibility.
+
+## Notes
+
+- `build.sh` sets `TEAM_ID` to the Personal Team of the Apple ID it was set up
+  with. If you sign in with a different Apple ID, replace it with that account's
+  team ID (shown in Xcode > Settings > Accounts).
+- Signing profiles from a free Personal Team expire after about 7 days. If
+  Retab stops launching or Safari stops loading the extension, run
+  `./build.sh` again.
+- Build on each Mac rather than copying `Retab.app` between machines; each Mac
+  signs it with its own certificate.
+- Build output and logs go to `App/build` and `App/build.log`.
