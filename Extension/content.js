@@ -3,6 +3,8 @@
 // constructed stylesheet and canvas-painted images so page CSS and CSP can't
 // interfere.
 
+if (typeof browser === "undefined") globalThis.browser = chrome;
+
 (() => {
   if (window.top !== window || window.__retabLoaded) return;
   window.__retabLoaded = true;

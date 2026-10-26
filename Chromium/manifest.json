@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Retab",
+  "version": "1.0",
+  "description": "Arc-style most-recently-used tab switching with Control-Tab.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgq8mMg1fCXQZElhAtj7Wo5LrbjM2s1eGjkfyZnAdQs0UjZDxGPYywiDKRbYIc/Z2qm1p7de5DR/j2h9MjA0gOj9b54Yw6J6jTWC2MDtyn9tfbZQTt6lfahg9+lsfRY8+gfPD5F9FXpFjTpphaJamm/6ecDDaTtt3SptoMLCwG2x8YGhOx1O6+gt453P8DQsG/17BV7TJg0BJ5hJcH5PwaF1hjZ2KXHxhWHHR/NXnHksLjWXMLI65xF9Tj/g8xpknYxKDtAO3fmDD8rqet3tC8tfGiod1TIySoCzXlTne6RNovTvHKWe8O9tsuM+kLtzSqSEO/iwslJll1mM3SgaBSwIDAQAB",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "permissions": [
+    "tabs",
+    "nativeMessaging",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": false
+  }
+}

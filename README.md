@@ -34,6 +34,23 @@ It has two parts:
 5. **Grant Accessibility access** when Retab asks, in System Settings > Privacy &
    Security > Accessibility.
 
+## Helium
+
+`build.sh` also builds a Chromium version of the extension for Helium, plus
+the small native helper it talks to. Retab.app handles Control-Tab in Helium
+the same way it does in Safari.
+
+1. Run `./build.sh`.
+2. In Helium, open `helium://extensions`, turn on **Developer mode**, click
+   **Load unpacked**, press Command-Shift-G and choose
+   `~/Library/Application Support/Retab/Chromium Extension`. Do this in every
+   Helium profile you use.
+3. After later builds, press the extension's reload button in
+   `helium://extensions`.
+
+Settings are on the extension's Details page > Extension options. The on/off
+switch is shared with Safari.
+
 ## Notes
 
 - `build.sh` sets `TEAM_ID` to the Personal Team of the Apple ID it was set up

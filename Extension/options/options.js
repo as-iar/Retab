@@ -1,6 +1,8 @@
 // Retab settings page. Values live in browser.storage.local; the background
 // script picks up changes immediately.
 
+if (typeof browser === "undefined") globalThis.browser = chrome;
+
 const DEFAULTS = { enabled: true, accent: "#F2711C", showDelay: 60 };
 const COLOURS = [
   ["Orange", "#F2711C"],

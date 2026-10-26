@@ -6,6 +6,8 @@
 //  it, so a system event tap takes the keystroke while Safari is frontmost and
 //  turns it into start / step / commit / cancel commands for the extension,
 //  posted as Darwin notifications that the extension's native handler relays.
+//  Helium (Chromium) does the same with Control-Tab; its commands go under a
+//  separate name so the Safari extension never acts on them, and vice versa.
 //
 
 import Cocoa
@@ -18,6 +20,11 @@ final class KeyInterceptor {
         "com.apple.Safari",
         "com.apple.SafariTechnologyPreview",
     ]
+    static let chromiumBundleIdentifiers: Set<String> = [
+        "net.imput.helium",
+    ]
+
+    private var frontIsChromium = false
 
     private(set) var isRunning = false
 
@@ -33,7 +40,7 @@ final class KeyInterceptor {
     private var lastAck = Date.distantPast
     private var fallbackUntil = Date.distantPast
 
-    // Toggled from the extension's settings page in Safari.
+    // Toggled from the extension's settings page (shared by both browsers).
     private var enabled = UserDefaults.standard.object(forKey: "enabled") as? Bool ?? true {
         didSet { UserDefaults.standard.set(enabled, forKey: "enabled") }
     }
@@ -165,7 +172,7 @@ final class KeyInterceptor {
         let sent = Date()
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.ackTimeout) { [self] in
             guard lastAck < sent else { return }
-            retabLog.notice("no ack from extension, handing Control-Tab back to Safari")
+            retabLog.notice("no ack from extension, handing Control-Tab back to the browser")
             fallbackUntil = Date().addingTimeInterval(Self.fallbackDuration)
             sessionActive = false
             replayControlTab(backwards: dir < 0)
@@ -186,7 +193,9 @@ final class KeyInterceptor {
     private func shouldIntercept() -> Bool {
         guard enabled, Date() >= fallbackUntil else { return false }
         guard let front = NSWorkspace.shared.frontmostApplication?.bundleIdentifier,
-              Self.safariBundleIdentifiers.contains(front) else { return false }
+              Self.safariBundleIdentifiers.contains(front) || Self.chromiumBundleIdentifiers.contains(front)
+        else { return false }
+        frontIsChromium = Self.chromiumBundleIdentifiers.contains(front)
         return true
     }
 
@@ -195,7 +204,7 @@ final class KeyInterceptor {
         if name == "start" || name == "step" { command += dir < 0 ? ".prev" : ".next" }
         CFNotificationCenterPostNotification(
             CFNotificationCenterGetDarwinNotifyCenter(),
-            CFNotificationName("com.aswin.Retab.cmd.\(command)" as CFString), nil, nil, true)
+            CFNotificationName("com.aswin.Retab.\(frontIsChromium ? "chromium.cmd" : "cmd").\(command)" as CFString), nil, nil, true)
         retabLog.notice("sent \(command, privacy: .public)")
     }
 }

@@ -1,8 +1,11 @@
 // Retab background: tracks most-recently-used tab order per window, keeps
 // thumbnails, and runs the Control-Tab switching session. Key events arrive
 // from the native Retab app over the native messaging port.
+// The same file runs in Safari (MV2 page) and Chromium/Helium (MV3 worker).
 
-const APP_ID = "com.aswin.Retab";
+const CHROMIUM = typeof browser === "undefined";
+if (CHROMIUM) globalThis.browser = chrome;
+const APP_ID = CHROMIUM ? "com.aswin.retab" : "com.aswin.Retab";
 // Each Safari profile runs its own copy of this page; the native side tells
 // them apart by this id.
 const POLLER_ID = Math.random().toString(36).slice(2, 10);
@@ -39,12 +42,20 @@ let queue = Promise.resolve();
 // event name is sent, never tab details or error text, which can carry URLs.
 // "got" doubles as the acknowledgement the app waits for before trusting us.
 function nativeLog(event) {
-  browser.runtime.sendNativeMessage(APP_ID, { event, id: POLLER_ID }).catch(() => {});
+  nativeSend({ event, id: POLLER_ID });
 }
 
 // Tells the app whether to intercept Control-Tab (a command, not a log line).
 function sendEnabled() {
-  browser.runtime.sendNativeMessage(APP_ID, { event: "set-enabled", enabled: settings.enabled }).catch(() => {});
+  nativeSend({ event: "set-enabled", enabled: settings.enabled });
+}
+
+// Chromium starts a new host process per sendNativeMessage, so messages go
+// over the open port there instead.
+let port = null;
+function nativeSend(msg) {
+  if (!CHROMIUM) return void browser.runtime.sendNativeMessage(APP_ID, msg).catch(() => {});
+  try { port && port.postMessage(msg); } catch {}
 }
 
 const serial = (fn) => (...args) => (queue = queue.then(() => fn(...args)).catch(() => nativeLog("error")));
@@ -350,6 +361,17 @@ async function pollNative(slot) {
   }
 }
 
+// Chromium lets the host push messages, so one long-lived port replaces the
+// polling. The open port also keeps the MV3 service worker alive.
+function connectNative() {
+  port = browser.runtime.connectNative(APP_ID);
+  port.onMessage.addListener((msg) => msg && msg.cmd && runCommand(msg.cmd));
+  port.onDisconnect.addListener(() => {
+    port = null;
+    setTimeout(connectNative, 1000);
+  });
+}
+
 // ----------------------------------------------------------------- events
 
 browser.tabs.onActivated.addListener(({ tabId, windowId }) => {
@@ -405,7 +427,7 @@ browser.runtime.onMessage.addListener((msg, sender) => {
 
 // Poll right away: key commands must reach this page even if init stalls.
 // Until init finishes, the MRU order is rebuilt from the tabs on first use.
+if (CHROMIUM) connectNative();
+else { pollNative(0); pollNative(1); }
 nativeLog("boot");
-pollNative(0);
-pollNative(1);
 init().catch(() => nativeLog("init-error"));
