@@ -47,7 +47,10 @@ if (typeof browser === "undefined") globalThis.browser = chrome;
       animation: pop 140ms cubic-bezier(.2, .9, .3, 1.2);
     }
     @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
-    .row { display: flex; gap: 8px; overflow: hidden; scroll-behavior: smooth; }
+    .row {
+      position: relative; display: grid; grid-template-columns: repeat(var(--cols), var(--w));
+      gap: 8px; overflow: hidden; scroll-behavior: smooth;
+    }
     .card {
       flex: 0 0 auto; box-sizing: border-box; width: var(--w); padding: 10px 10px 12px;
       border-radius: 16px; cursor: default; transition: background-color 90ms ease;
@@ -72,6 +75,7 @@ if (typeof browser === "undefined") globalThis.browser = chrome;
     }
   `;
 
+  const MIN_CARD = 120;
   let host = null, root = null, cards = [], row = null, items = [], index = 0;
 
   function el(tag, cls, parent) {
@@ -139,12 +143,17 @@ if (typeof browser === "undefined") globalThis.browser = chrome;
     root.adoptedStyleSheets = [sheet];
 
     const vw = window.innerWidth, vh = window.innerHeight;
-    const cardW = Math.max(150, Math.min(230, Math.floor((vw - 120) / Math.min(list.length, 5)) - 8));
+    // Up to 5 tabs sit in one row; more split into two rows, with the cards
+    // shrinking to fit. Past what two rows can hold, the grid scrolls by row.
+    const fit = Math.max(1, Math.floor((vw - 120) / (MIN_CARD + 8)));
+    const cols = Math.min(list.length <= 5 ? list.length : Math.ceil(list.length / 2), fit);
+    const cardW = Math.max(MIN_CARD, Math.min(230, Math.floor((vw - 120) / cols) - 8));
     const ar = Math.min(1.9, Math.max(1.2, vw / Math.max(vh, 1)));
 
     const backdrop = el("div", "backdrop", root);
     const panel = el("div", "panel", backdrop);
     panel.style.setProperty("--w", cardW + "px");
+    panel.style.setProperty("--cols", String(cols));
     panel.style.setProperty("--accent", accent || "#F2711C");
     panel.style.setProperty("--ar", String(ar));
     row = el("div", "row", panel);
@@ -190,6 +199,7 @@ if (typeof browser === "undefined") globalThis.browser = chrome;
     });
 
     (document.documentElement || document.body).appendChild(host);
+    if (cards.length > cols * 2) row.style.maxHeight = cards[cols * 2].offsetTop - 8 + "px";
     select(index);
     jobs.forEach((job) => job());
     window.addEventListener("keyup", onKeyUp, true);
@@ -202,8 +212,11 @@ if (typeof browser === "undefined") globalThis.browser = chrome;
     index = i;
     const card = cards[index];
     card.classList.add("sel");
-    const left = card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2;
-    row.scrollLeft = Math.max(0, left);
+    // Scroll whole rows, only as far as needed to bring the selection in.
+    if (card.offsetTop < row.scrollTop) row.scrollTop = card.offsetTop;
+    else if (card.offsetTop + card.offsetHeight > row.scrollTop + row.clientHeight) {
+      row.scrollTop = card.offsetTop + card.offsetHeight - row.clientHeight;
+    }
   }
 
   function hide() {
