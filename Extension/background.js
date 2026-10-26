@@ -3,8 +3,9 @@
 // from the native Retab app over the native messaging port.
 // The same file runs in Safari (MV2 page) and Chromium/Helium (MV3 worker).
 
-const CHROMIUM = typeof browser === "undefined";
-if (CHROMIUM) globalThis.browser = chrome;
+// Newer Chromium has a browser namespace too, so tell them apart by manifest.
+if (typeof browser === "undefined") globalThis.browser = chrome;
+const CHROMIUM = browser.runtime.getManifest().manifest_version === 3;
 const APP_ID = CHROMIUM ? "com.aswin.retab" : "com.aswin.Retab";
 // Each Safari profile runs its own copy of this page; the native side tells
 // them apart by this id.
