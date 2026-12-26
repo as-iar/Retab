@@ -42,9 +42,10 @@ the same way it does in Safari.
 
 1. Run `./build.sh`.
 2. In Helium, open `helium://extensions`, turn on **Developer mode**, click
-   **Load unpacked**, press Command-Shift-G and choose
-   `~/Library/Application Support/Retab/Chromium Extension`. Do this in every
-   Helium profile you use.
+   **Load unpacked** and choose the **Retab for Chromium** folder in this repo
+   (a shortcut to `~/Library/Application Support/Retab/Chromium Extension`).
+   Not the `Extension` folder: that is the Safari build, and Helium can't
+   connect it to Retab.app. Do this in every Helium profile you use.
 3. After later builds, press the extension's reload button in
    `helium://extensions`.
 

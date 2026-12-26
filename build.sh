@@ -23,6 +23,8 @@ swiftc -O ../../Chromium/RetabHost.swift -o "$SUPPORT/retab-host" >> ../build.lo
   || { echo "HOST BUILD FAILED (see App/build.log)"; exit 1; }
 rsync -a --delete --exclude manifest.json ../../Extension/ "$CHROMIUM_EXT/"
 cp ../../Chromium/manifest.json "$CHROMIUM_EXT/"
+# Shortcut in the repo so the right folder is easy to find for Load unpacked.
+ln -sfn "$CHROMIUM_EXT" "../../Retab for Chromium"
 HOSTS="$HOME/Library/Application Support/net.imput.helium/NativeMessagingHosts"
 mkdir -p "$HOSTS"
 cat > "$HOSTS/com.aswin.retab.json" <<JSON
