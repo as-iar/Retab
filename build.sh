@@ -4,9 +4,11 @@
 # Signed with the Apple Development certificate from the Personal Team, so
 # Safari loads it as a signed extension (no "Allow unsigned extensions") in
 # every profile, and macOS keeps the Accessibility grant across rebuilds.
-TEAM_ID="2H3B8LAJVX"
 set -euo pipefail
 cd "$(dirname "$0")/App/Retab"
+# Your 10-character Apple team ID, kept out of git: put it in .team-id next to this script.
+[ -s ../../.team-id ] || { echo "Put your Apple team ID in a file called .team-id next to build.sh"; exit 1; }
+TEAM_ID="$(cat ../../.team-id)"
 
 xcodebuild -project Retab.xcodeproj -scheme Retab -configuration Release \
   -derivedDataPath ../build -allowProvisioningUpdates \

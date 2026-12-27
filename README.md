@@ -26,6 +26,7 @@ It has two parts:
    ```
    git clone https://github.com/as-iar/Retab.git
    cd Retab
+   echo YOUR_TEAM_ID > .team-id   # Xcode > Settings > Accounts
    ./build.sh
    ```
    This builds the app, installs it to `/Applications/Retab.app` and launches it.
